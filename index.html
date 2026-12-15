@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase - Login & Registration</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            width: 350px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #087e8b;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 12px;
+        }
+
+        .error {
+            color: red;
+        }
+
+        .success {
+            color: green;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .switch {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .switch a {
+            color: #087e8b;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Login Form -->
+    <div id="login-section">
+
+        <h2>Login to ShopEase</h2>
+
+        <form id="login-form">
+
+            <label>Email Address</label>
+            <input
+                type="email"
+                id="login-email"
+                name="email"
+                placeholder="Enter your Email Address"
+            >
+
+            <label>Password</label>
+            <input
+                type="password"
+                id="login-password"
+                name="password"
+                placeholder="Enter your Password"
+            >
+
+            <button type="submit" id="login-button">
+                Login
+            </button>
+
+        </form>
+
+        <p id="login-message" class="message"></p>
+
+        <p class="switch">
+            Don't have an account?
+            <a id="show-register">Register here</a>
+        </p>
+
+    </div>
+
+
+    <!-- Registration Form -->
+    <div id="register-section" class="hidden">
+
+        <h2>Create Your Account</h2>
+
+        <form id="register-form">
+
+            <label>Full Name</label>
+            <input
+                type="text"
+                id="register-name"
+                placeholder="Enter your Full Name"
+            >
+
+            <label>Email Address</label>
+            <input
+                type="email"
+                id="register-email"
+                placeholder="Enter your Email Address"
+            >
+
+            <label>Password</label>
+            <input
+                type="password"
+                id="register-password"
+                placeholder="Create your Password"
+            >
+
+            <label>Confirm Password</label>
+            <input
+                type="password"
+                id="confirm-password"
+                placeholder="Confirm your Password"
+            >
+
+            <button type="submit" id="register-button">
+                Register
+            </button>
+
+        </form>
+
+        <p id="register-message" class="message"></p>
+
+        <p class="switch">
+            Already have an account?
+            <a id="show-login">Login here</a>
+        </p>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    const users = [];
+
+    // Switch to registration
+    document.getElementById("show-register").onclick = function() {
+        document.getElementById("login-section").classList.add("hidden");
+        document.getElementById("register-section").classList.remove("hidden");
+    };
+
+    // Switch to login
+    document.getElementById("show-login").onclick = function() {
+        document.getElementById("register-section").classList.add("hidden");
+        document.getElementById("login-section").classList.remove("hidden");
+    };
+
+    // Registration
+    document.getElementById("register-form").onsubmit = function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("register-name").value.trim();
+        const email = document.getElementById("register-email").value.trim();
+        const password = document.getElementById("register-password").value;
+        const confirm = document.getElementById("confirm-password").value;
+        const message = document.getElementById("register-message");
+
+        if (!name || !email || !password || !confirm) {
+            message.textContent = "Please fill in all fields";
+            message.className = "message error";
+            return;
+        }
+
+        if (password.length < 6) {
+            message.textContent = "Password must be at least 6 characters";
+            message.className = "message error";
+            return;
+        }
+
+        if (password !== confirm) {
+            message.textContent = "Passwords do not match";
+            message.className = "message error";
+            return;
+        }
+
+        if (users.some(user => user.email === email)) {
+            message.textContent = "Email already registered";
+            message.className = "message error";
+            return;
+        }
+
+        users.push({ name, email, password });
+
+        message.textContent = "Registration successful!";
+        message.className = "message success";
+    };
+
+    // Login
+    document.getElementById("login-form").onsubmit = function(event) {
+        event.preventDefault();
+
+        const email = document.getElementById("login-email").value.trim();
+        const password = document.getElementById("login-password").value;
+        const message = document.getElementById("login-message");
+
+        if (!email || !password) {
+            message.textContent = "Please enter email and password";
+            message.className = "message error";
+            return;
+        }
+
+        const user = users.find(
+            user => user.email === email && user.password === password
+        );
+
+        if (user) {
+            message.textContent = "Login successful!";
+            message.className = "message success";
+        } else {
+            message.textContent = "Invalid email or password";
+            message.className = "message error";
+        }
+    };
+
+</script>
+
+</body>
+</html>
